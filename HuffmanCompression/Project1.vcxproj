@@ -124,10 +124,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="frequency.cpp" />
+    <ClCompile Include="linkedlist.cpp" />
     <ClCompile Include="Source1.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="frequency.h" />
+    <ClInclude Include="linkedlist.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="input.txt" />

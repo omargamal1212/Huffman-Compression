@@ -1,5 +1,6 @@
 #include<iostream>
 #include "frequency.h"
+#include "linkedlist.h"
 using namespace std;
 
 int main() {
@@ -15,5 +16,21 @@ int main() {
 		}
 	}
 
+
+
+	Node*head = nullptr;
+
+	for (int i = 0;i < 256;i++) {
+		if (Frequency[i] > 0) {
+			Node* newNode = createNode(static_cast<unsigned char>(i), Frequency[i]);
+			insertsorted(head, newNode);
+		}
+	}
+	Node* current = head;
+	while (current != nullptr) {
+		cout << current->character << ":" << current->frequency << endl;
+              	current = current->next;
+
+	}
 	return 0;
 }
