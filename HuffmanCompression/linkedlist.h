@@ -14,5 +14,6 @@ struct Node {
 Node*createNode(unsigned char character, int frequency);
 
 void insertsorted(Node*& head, Node* newNode);
+Node* removeFirst(Node*& head);
 
 

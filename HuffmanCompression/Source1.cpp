@@ -10,7 +10,7 @@ int main() {
 		cout << "Erorr opening file" << endl;
 		return 1;
 	}
-	for (int i=0;i < 256;i++) {
+	for (int i = 0;i < 256;i++) {
 		if (Frequency[i] > 0) {
 			cout << static_cast<char>(i) << ":" << Frequency[i] << endl;
 		}
@@ -18,7 +18,7 @@ int main() {
 
 
 
-	Node*head = nullptr;
+	Node* head = nullptr;
 
 	for (int i = 0;i < 256;i++) {
 		if (Frequency[i] > 0) {
@@ -29,8 +29,27 @@ int main() {
 	Node* current = head;
 	while (current != nullptr) {
 		cout << current->character << ":" << current->frequency << endl;
-              	current = current->next;
+		current = current->next;
 
 	}
+
+
+	Node* removed = removeFirst(head);
+
+	if (removed != nullptr) {
+		cout << " removed " << removed->character << " : " << removed->frequency << endl;
+
+		delete removed;
+	}
+
+	cout << "List after removel : " << endl;
+	Node* test = head;
+
+	while (test != nullptr) {
+
+		cout << test->character << ":" << test->frequency << endl;
+		test = test->next ;
+	}
 	return 0;
+
 }

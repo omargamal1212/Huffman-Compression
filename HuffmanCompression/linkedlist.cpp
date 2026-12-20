@@ -38,4 +38,17 @@ void insertsorted(Node*& head, Node* newNode) {
 
 	newNode->next = current->next ; 
 	current->next = newNode;
+
+	
+	
+}
+Node* removeFirst(Node*& head) {
+	if (head == nullptr) {
+		return nullptr;
+	}
+	Node* temp = head;
+	head = head->next;
+	temp->next = nullptr;
+
+	return temp;
 }
