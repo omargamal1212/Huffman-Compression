@@ -125,10 +125,12 @@
   <ItemGroup>
     <ClCompile Include="frequency.cpp" />
     <ClCompile Include="linkedlist.cpp" />
+    <ClCompile Include="huffman.cpp" />
     <ClCompile Include="Source1.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="frequency.h" />
+    <ClInclude Include="huffman.h" />
     <ClInclude Include="linkedlist.h" />
   </ItemGroup>
   <ItemGroup>

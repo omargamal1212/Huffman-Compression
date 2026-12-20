@@ -1,6 +1,7 @@
 #include<iostream>
 #include "frequency.h"
 #include "linkedlist.h"
+#include "huffman.h"
 using namespace std;
 
 int main() {
@@ -32,24 +33,27 @@ int main() {
 		current = current->next;
 
 	}
-
-
-	Node* removed = removeFirst(head);
-
-	if (removed != nullptr) {
-		cout << " removed " << removed->character << " : " << removed->frequency << endl;
-
-		delete removed;
+	Node* root = buildHuffmanTree(head);
+	if (root != nullptr) {
+		cout << "root frequency: " << root->frequency << endl;
 	}
 
-	cout << "List after removel : " << endl;
-	Node* test = head;
+	if (root != nullptr && root->left != nullptr && root->right != nullptr) {
+		cout << "left frequency: " << root->left->frequency << endl;
+		cout << "right frequency: " << root->right->frequency << endl;
 
-	while (test != nullptr) {
-
-		cout << test->character << ":" << test->frequency << endl;
-		test = test->next ;
 	}
+
+
+	if (root != nullptr && root->right != nullptr && root->right->left != nullptr && root->right->right != nullptr) {
+		cout << "right left: " << root->right->left->character << endl;
+		cout << "right right :" << root->right->right->character << endl;
+	}
+
+
+
+
+	
 	return 0;
 
 }
