@@ -36,6 +36,19 @@ int main() {
 	Node* root = buildHuffmanTree(head);
 	string codes[256];
 	gencode(root, "", codes);
+	long long originalSize = 0;
+	for (int i = 0;i < 256;i++) {
+		originalSize += Frequency[i];
+	}
+	if (saveCodes("input.txt", codes, originalSize)) {
+
+		cout << "Codes saved successfully" << endl;
+
+	}
+	else
+	{
+		cout << "Failed to save codes" << endl;
+	}
 	cout << "Huffman Codes:" << endl;
 	for (int i = 0;i < 256;i++) {
 		if (!codes[i].empty()) {

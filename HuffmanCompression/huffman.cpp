@@ -1,4 +1,6 @@
 #include "huffman.h"
+#include<fstream>
+
 using namespace std ;
 
 Node* buildHuffmanTree(Node*& head) {
@@ -30,4 +32,18 @@ void gencode(Node* root, string code, string codes[]) {
 	}
 	gencode(root->left, code + "0", codes);
 	gencode(root->right, code + "1", codes);
+}
+bool saveCodes(string filename, string codes[], long long originalSize) {
+	ofstream out(filename + ".cod");
+	if (!out.is_open()) {
+		return false;
+	}
+	out << originalSize << endl;
+	for (int i = 0;i < 256;i++) {
+		if (!codes[i].empty()) {
+			out << i << " " << codes[i] << endl;
+		}
+	}
+	out.close();
+	return !out.fail();
 }
