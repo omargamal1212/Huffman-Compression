@@ -34,6 +34,15 @@ int main() {
 
 	}
 	Node* root = buildHuffmanTree(head);
+	string codes[256];
+	gencode(root, "", codes);
+	cout << "Huffman Codes:" << endl;
+	for (int i = 0;i < 256;i++) {
+		if (!codes[i].empty()) {
+			cout << static_cast<char>(i) << " : " << codes[i] << endl;
+		}
+	}
+
 	if (root != nullptr) {
 		cout << "root frequency: " << root->frequency << endl;
 	}
@@ -50,7 +59,7 @@ int main() {
 		cout << "right right :" << root->right->right->character << endl;
 	}
 
-
+	
 
 
 	

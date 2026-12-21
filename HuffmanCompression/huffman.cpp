@@ -1,5 +1,5 @@
 #include "huffman.h"
-
+using namespace std ;
 
 Node* buildHuffmanTree(Node*& head) {
 	while (head != nullptr && head->next != nullptr) {
@@ -11,5 +11,23 @@ Node* buildHuffmanTree(Node*& head) {
 		parent->right = right;
 		insertsorted(head, parent);
 	}
+
 	return head;
+}
+void gencode(Node* root, string code, string codes[]) {
+
+
+	if (root == nullptr)
+		return;
+	if (root->left == nullptr && root->right == nullptr) {
+		
+
+		if (code.empty()) {
+			code = "0";
+		}
+		codes[root->character] = code;
+		return;
+	}
+	gencode(root->left, code + "0", codes);
+	gencode(root->right, code + "1", codes);
 }
