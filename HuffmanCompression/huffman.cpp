@@ -46,4 +46,15 @@ bool saveCodes(string filename, string codes[], long long originalSize) {
 	}
 	out.close();
 	return !out.fail();
+
+}
+
+void freeTree(Node* root) {
+
+	if (root == nullptr) {
+		return;
+	}
+	freeTree(root->left);
+	freeTree(root->right);
+	delete root;
 }

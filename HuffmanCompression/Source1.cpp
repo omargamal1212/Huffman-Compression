@@ -2,6 +2,8 @@
 #include "frequency.h"
 #include "linkedlist.h"
 #include "huffman.h"
+#include "compression.h"
+
 using namespace std;
 
 int main() {
@@ -41,8 +43,16 @@ int main() {
 		originalSize += Frequency[i];
 	}
 	if (saveCodes("input.txt", codes, originalSize)) {
-
 		cout << "Codes saved successfully" << endl;
+
+		if (compressFile("input.txt", codes)) {
+
+			cout << "compression successful" << endl;
+		}
+		else {
+			cout << "compression failed" << endl;
+		}
+
 
 	}
 	else
@@ -73,7 +83,9 @@ int main() {
 	}
 
 	
-
+	freeTree(root);
+	root = nullptr;
+	head = nullptr;
 
 	
 	return 0;
