@@ -1,3 +1,5 @@
+#include "cli.h"
+
 #include <iostream>
 #include <string>
 
@@ -6,7 +8,7 @@
 #include "huffman.h"
 #include "linkedlist.h"
 
-bool compressInput(const std::string& inputPath) {
+static bool compressInput(const std::string& inputPath) {
     int frequency[256];
     if (!CalculateFrequency(inputPath, frequency)) {
         std::cerr << "Could not read input file: " << inputPath << '\n';
@@ -44,17 +46,24 @@ bool compressInput(const std::string& inputPath) {
     return true;
 }
 
-int main(int argc, char* argv[]) {
-    if (argc != 3 || std::string(argv[1]) != "compress") {
-        std::cerr << "Usage: HuffmanCli.exe compress <input-file>\n";
-        return 1;
+int runCli(int argc, char* argv[], int (*runDemo)()) {
+    if (argc == 2 && std::string(argv[1]) == "demo") {
+        return runDemo();
     }
 
-    const std::string inputPath = argv[2];
-    if (!compressInput(inputPath)) {
-        return 1;
+    if (argc == 3 && std::string(argv[1]) == "compress") {
+        const std::string inputPath = argv[2];
+        if (!compressInput(inputPath)) {
+            return 1;
+        }
+
+        std::cout << "Created " << inputPath << ".cod and "
+            << inputPath << ".com\n";
+        return 0;
     }
 
-    std::cout << "Created " << inputPath << ".cod and " << inputPath << ".com\n";
-    return 0;
+    std::cerr << "Usage:\n"
+        << "  Project1.exe demo\n"
+        << "  Project1.exe compress <input-file>\n";
+    return 1;
 }

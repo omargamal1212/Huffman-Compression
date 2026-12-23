@@ -127,6 +127,7 @@
   <ItemGroup>
     <ClCompile Include="cli.cpp" />
     <ClCompile Include="compression.cpp" />
+    <ClCompile Include="decompression.cpp" />
     <ClCompile Include="frequency.cpp" />
     <ClCompile Include="linkedlist.cpp" />
     <ClCompile Include="huffman.cpp" />
@@ -134,6 +135,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="compression.h" />
+    <ClInclude Include="decompression.h" />
     <ClInclude Include="frequency.h" />
     <ClInclude Include="huffman.h" />
     <ClInclude Include="linkedlist.h" />
