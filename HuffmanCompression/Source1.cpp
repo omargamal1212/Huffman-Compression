@@ -3,10 +3,11 @@
 #include "linkedlist.h"
 #include "huffman.h"
 #include "compression.h"
+#include "cli.h"
 
 using namespace std;
 
-int main() {
+int runDemo() {
 
 	int Frequency[256];
 	if (!CalculateFrequency("input.txt", Frequency)) {
@@ -82,12 +83,16 @@ int main() {
 		cout << "right right :" << root->right->right->character << endl;
 	}
 
-	
+
 	freeTree(root);
 	root = nullptr;
 	head = nullptr;
 
-	
+
 	return 0;
 
+}
+
+int main(int argc, char* argv[]) {
+	return runCli(argc, argv, runDemo);
 }
